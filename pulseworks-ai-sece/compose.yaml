@@ -1,0 +1,17 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+    container_name: pulseworks-ai-sece-frontend
+    ports:
+      - "5173:5173"
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - ./backend/.env
+    environment:
+      MONGO_URL: mongodb://host.docker.internal:27017/pulseworks
+    container_name: pulseworks-ai-sece-backend
+    ports:
+      - "5000:5000"

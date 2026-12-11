@@ -1,0 +1,73 @@
+{
+  "projectType": "webapp",
+  "assertions": [
+    {
+      "name": "frontend-lint",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "lint"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "frontend-build",
+      "kind": "process",
+      "command": "npm",
+      "args": ["run", "build"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "backend-ai-route-syntax",
+      "kind": "process",
+      "command": "node",
+      "args": ["--check", "src/routes/ai.js"],
+      "cwd": "D:\\pulsework-ai\\pulseworks-ai-sece\\backend",
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 60
+    },
+    {
+      "name": "backend-gemini-export",
+      "kind": "process",
+      "command": "node",
+      "args": [
+        "--input-type=module",
+        "-e",
+        "import { analyzeContent } from './src/ai/geminiService.js'; if (typeof analyzeContent !== 'function') process.exit(1);"
+      ],
+      "cwd": "D:\\pulsework-ai\\pulseworks-ai-sece\\backend",
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 60
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": ["test"],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "frontend-home-responds",
+      "kind": "http-probe",
+      "startCommand": "node",
+      "startArgs": [
+        "node_modules/vite/bin/vite.js",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5178",
+        "--strictPort"
+      ],
+      "url": "http://127.0.0.1:5178/",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    }
+  ]
+}
